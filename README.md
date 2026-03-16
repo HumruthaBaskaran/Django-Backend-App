@@ -1,6 +1,6 @@
-Django Intern Assignment – Modular Entity and Mapping API
+**Django Intern Assignment – Modular Entity and Mapping API**
 
-Project Overview
+**Project Overview**
 
 This project is a backend system built using Django and Django REST
 Framework to manage Vendors, Products, Courses, Certifications, and
@@ -10,18 +10,18 @@ The system follows a modular architecture where each entity and mapping
 is implemented as a separate Django app. All APIs are implemented using
 APIView only as required.
 
-Entity hierarchy:
+**Entity hierarchy:**
 
 Vendor → Product → Course → Certification
 
-Tech Stack
+**Tech Stack**
 
 -   Python
 -   Django
 -   Django REST Framework
 -   drf-yasg (Swagger documentation)
 
-Installed Apps
+**Installed Apps**
 
 Django Default Apps
 
@@ -32,34 +32,127 @@ Django Default Apps
 -   django.contrib.messages
 -   django.contrib.staticfiles
 
-Third Party Apps
+**Third Party Apps**
 
 -   rest_framework
 -   drf_yasg
 
-Master Apps
+**Master Apps**
 
 -   vendor
 -   product
 -   course
 -   certification
 
-Mapping Apps
+**Mapping Apps**
 
 -   vendor_product_mapping
 -   product_course_mapping
 -   course_certification_mapping
 
-Project Structure
-
-django_intern_project │ ├── manage.py ├── requirements.txt ├──
-README.txt │ ├── django_intern_project │ ├── settings.py │ ├── urls.py │
-├── asgi.py │ └── wsgi.py │ ├── MasterApps │ ├── vendor │ ├── product │
-├── course │ └── certification │ ├── MappingApps │ ├──
-vendor_product_mapping │ ├── product_course_mapping │ └──
-course_certification_mapping
-
-Setup Instructions
+**Project Structure**
+```
+Django-Backend-App/
+│
+├── django_intern_project/
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+│
+├── MasterApps/
+│   ├── vendor/
+│   │   ├── migrations/
+│   │   ├── tests/
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── models.py
+│   │   ├── serializers.py
+│   │   ├── views.py
+│   │   └── urls.py
+│   │
+│   ├── product/
+│   │   ├── migrations/
+│   │   ├── tests/
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── models.py
+│   │   ├── serializers.py
+│   │   ├── views.py
+│   │   └── urls.py
+│   │
+│   ├── course/
+│   │   ├── migrations/
+│   │   ├── tests/
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── models.py
+│   │   ├── serializers.py
+│   │   ├── views.py
+│   │   └── urls.py
+│   │
+│   └── certification/
+│       ├── migrations/
+│       ├── tests/
+│       ├── __init__.py
+│       ├── admin.py
+│       ├── apps.py
+│       ├── models.py
+│       ├── serializers.py
+│       ├── views.py
+│       └── urls.py
+│
+├── MappingApps/
+│   ├── vendor_product_mapping/
+│   │   ├── migrations/
+│   │   ├── tests/
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── models.py
+│   │   ├── serializers.py
+│   │   ├── views.py
+│   │   └── urls.py
+│   │
+│   ├── product_course_mapping/
+│   │   ├── migrations/
+│   │   ├── tests/
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── models.py
+│   │   ├── serializers.py
+│   │   ├── views.py
+│   │   └── urls.py
+│   │
+│   └── course_certification_mapping/
+│       ├── migrations/
+│       ├── tests/
+│       ├── __init__.py
+│       ├── admin.py
+│       ├── apps.py
+│       ├── models.py
+│       ├── serializers.py
+│       ├── views.py
+│       └── urls.py
+│
+├── common/
+│   ├── __init__.py
+│   └── models.py
+│
+├── manage.py
+│
+├── Django Intern Assignment APIs.postman_collection.json
+│
+├── README.md
+│
+└── requirements.txt
+```
+**Setup Instructions**
 
 1. Clone the repository
 
@@ -101,7 +194,7 @@ Server will start at:
 
 http://127.0.0.1:8000
 
-API Documentation
+**API Documentation**
 
 Swagger UI:
 
@@ -111,7 +204,7 @@ ReDoc:
 
 http://127.0.0.1:8000/redoc/
 
-API Endpoints
+**API Endpoints**
 
 Vendor APIs
 
@@ -176,7 +269,7 @@ PUT /api/course-certification-mappings//
 PATCH /api/course-certification-mappings//
 DELETE /api/course-certification-mappings//
 
-Query Parameter Filtering
+**Query Parameter Filtering**
 
 Examples:
 
@@ -186,7 +279,7 @@ Examples:
 
 /api/certifications/?course_id=3
 
-Validations Implemented
+**Validations Implemented**
 
 -   Required field validation
 -   Unique code validation for master entities
@@ -194,7 +287,7 @@ Validations Implemented
 -   Foreign key validation
 -   Only one primary mapping allowed per parent
 
-Testing APIs
+**Testing APIs**
 
 APIs can be tested using:
 
@@ -208,6 +301,14 @@ Optional Enhancements Implemented
 -   Swagger API documentation
 -   Clean project structure
 
-Author
+**Bonus tasks:**
+* Postman collection included in the git repo
+* soft delete using `is_active` implemented
+* nested response APIs implemented
+* shared abstract base model for timestamps implemented
+* custom utility function for object fetching implemented
+* seed data command file included in MasterApps\vendor\management\commands\seed_data.py
+* unit tests for serializers and APIs implemented
 
-Django Intern Assignment Submission
+Author
+Humrutha Baskaran
